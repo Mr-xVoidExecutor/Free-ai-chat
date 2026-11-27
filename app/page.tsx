@@ -129,7 +129,7 @@ export default function Page() {
           <button className="linkbtn" onClick={clearChat}>
             নতুন চ্যাট
           </button>
-          <a href="/admin">স্ট্যাটাস</a>
+          <a href="/admin">সেটিংস</a>
         </nav>
       </header>
 

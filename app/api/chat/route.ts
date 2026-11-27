@@ -89,10 +89,10 @@ export async function POST(req: Request) {
     ? [{ role: "system", content: system }, ...history]
     : history;
 
-  const candidates = buildCandidates();
+  const candidates = await buildCandidates();
   if (!candidates.length) {
     return json(
-      { error: "কোনো API key সেট করা নেই। .env.local বা Vercel Environment Variables দেখুন।" },
+      { error: "কোনো API key সেট করা নেই। /admin পেজে key যোগ করুন বা Environment Variables দেখুন।" },
       503
     );
   }

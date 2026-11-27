@@ -86,14 +86,19 @@ export const DEFAULT_ORDER = [
   "mistral",
 ];
 
-function splitList(raw: string | undefined): string[] {
+export function splitList(raw: string | undefined): string[] {
   return (raw ?? "")
     .split(/[,\n]/)
-    .map((s) => s.trim())
+    .map((x) => x.trim())
     .filter(Boolean);
 }
 
-export function getKeys(p: ProviderDef): string[] {
+export function findProvider(id: string): ProviderDef | undefined {
+  return PROVIDERS.find((p) => p.id === id);
+}
+
+// .env / Vercel Environment Variables থেকে আসা key
+export function getEnvKeys(p: ProviderDef): string[] {
   const all = [
     ...splitList(process.env[p.keyEnv]),
     ...splitList(process.env[`${p.keyEnv}S`]),
@@ -101,12 +106,12 @@ export function getKeys(p: ProviderDef): string[] {
   return Array.from(new Set(all));
 }
 
-export function getModels(p: ProviderDef): string[] {
+export function getEnvModels(p: ProviderDef): string[] {
   const m = splitList(process.env[p.modelEnv]);
   return m.length ? m : [p.defaultModel];
 }
 
-export function getOrder(): string[] {
+export function getEnvOrder(): string[] {
   const o = splitList(process.env.PROVIDER_ORDER);
   return o.length ? o : DEFAULT_ORDER;
 }
